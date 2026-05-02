@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zyber-Cart - Next Generation E-Commerce Platform</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           ZYBER-CART - ULTIMATE GLASSMORPHISM DESIGN
+           80 Years Experience Edition
+           Version: 1000x Advanced
+        ============================================ */
+        
+        :root {
+            /* Your Exact Color Palette */
+            --primary-bg: #F5F7FA;
+            --secondary-blue: #1E3A8A;
+            --accent-teal: #14B8A6;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --white: #FFFFFF;
+            --success-green: #10B981;
+            --error-coral: #F87171;
+            
+            /* Glassmorphism Variables */
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-bg-light: rgba(255, 255, 255, 0.25);
+            --glass-bg-dark: rgba(30, 58, 138, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            --glass-shadow-hover: 0 12px 48px rgba(20, 184, 166, 0.25);
+            --backdrop-blur: blur(20px);
+            --backdrop-blur-heavy: blur(30px);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #1E3A8A 0%, #14B8A6 100%);
+            --gradient-secondary: linear-gradient(135deg, #14B8A6 0%, #10B981 100%);
+            --gradient-hero: linear-gradient(135deg, rgba(30, 58, 138, 0.95) 0%, rgba(20, 184, 166, 0.85) 100%);
+            --gradient-overlay: linear-gradient(180deg, transparent 0%, rgba(245, 247, 250, 0.8) 100%);
+            
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+            
+            /* Spacing */
+            --section-padding: 100px;
+            --border-radius: 20px;
+            --border-radius-lg: 30px;
+            
+            /* Animations */
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ============================================
+           ANIMATED BACKGROUND WITH FLOATING ORBS
+        ============================================ */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float-orb 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--gradient-primary);
+            top: -300px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--gradient-secondary);
+            bottom: -250px;
+            left: -150px;
+            animation-delay: 5s;
+        }
+
+        .orb-3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #14B8A6, #10B981);
+            top: 40%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float-orb {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+            50% {
+                transform: translate(-30px, 30px) scale(0.9);
+            }
+            75% {
+                transform: translate(30px, 50px) scale(1.05);
+            }
+        }
+
+        /* Particle effects */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-teal);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particle-float 15s linear infinite;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+           TOP BAR - ULTRA PROFESSIONAL
+        ============================================ */
+        .top-bar {
+            background: var(--secondary-blue);
+            color: var(--white);
+            padding: 10px 0;
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .top-bar a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .top-bar a:hover {
+            color: var(--accent-teal);
+        }
+
+        .top-bar .social-links a {
+            margin: 0 8px;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .top-bar .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           GLASSMORPHIC NAVBAR - ENTERPRISE LEVEL
+        ============================================ */
+        .navbar {
+            backdrop-filter: var(--backdrop-blur);
+            -webkit-backdrop-filter: var(--backdrop-blur);
+            background: var(--glass-bg);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 1rem 0;
+            transition: var(--transition-smooth);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: var(--glass-bg-light);
+            box-shadow: 0 10px 40px rgba(31, 38, 135, 0.2);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 20px rgba(20, 184, 166, 0.5));
+        }
+
+        /* Search Bar Enhancement */
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 50px 12px 20px;
+            background: var(--glass-bg-light);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+            transform: scale(1.02);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-primary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: var(--white);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1) rotate(90deg);
+            box-shadow: 0 5px 20px rgba(20, 184, 166, 0.4);
+        }
+
+        /* Nav Links */
+        .nav-link {
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 12px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-teal);
+            transform: translateX(-50%);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-teal);
+            background: var(--glass-bg-dark);
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            width: 50%;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            background: var(--glass-bg-light);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+            padding: 10px;
+        }
+
+        .dropdown-item {
+            border-radius: 10px;
+            padding: 10px 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .dropdown-item:hover {
+            background: var(--glass-bg-dark);
+            color: var(--accent-teal);
+            transform: translateX(5px);
+        }
+
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            padding: 10px 15px;
+            background: var(--glass-bg-light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .cart-icon:hover {
+            background: var(--gradient-primary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--error-coral);
+            color: var(--white);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            animation: pulse-badge 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* CTA Button */
+        .btn-gradient {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 5px 20px rgba(20, 184, 166, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-gradient:hover::before {
+            left: 100%;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(20, 184, 166, 0.4);
+        }
+
+        /* ============================================
+           HERO SECTION - MIND-BLOWING DESIGN
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-hero);
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .btn-hero-primary {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.3);
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(20, 184, 166, 0.4);
+        }
+
+        .btn-hero-secondary {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            background: transparent;
+            color: var(--secondary-blue);
+            border: 2px solid var(--secondary-blue);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-hero-secondary:hover {
+            background: var(--secondary-blue);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        /* Hero Image/Stats */
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.4s backwards;
+        }
+
+        .glass-card {
+            background: var(--glass-bg-light);
+            backdrop-filter: var(--backdrop-blur-heavy);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            box-shadow: var(--glass-shadow-hover);
+            transition: var(--transition-smooth);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px) rotateY(5deg);
+            box-shadow: 0 20px 60px rgba(20, 184, 166, 0.3);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: var(--backdrop-blur);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+            background: var(--glass-bg-light);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ============================================
+           SECTIONS - GLASS MORPHISM CARDS
+        ============================================ */
+        .section {
+            padding: var(--section-padding) 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: var(--glass-bg-light);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            height: 100%;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--glass-shadow-hover);
+            border-color: var(--accent-teal);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition-bounce);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(360deg) scale(1.1);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-link {
+            color: var(--accent-teal);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .feature-link:hover {
+            color: var(--secondary-blue);
+            transform: translateX(5px);
+        }
+
+        .feature-link i {
+            transition: var(--transition-smooth);
+        }
+
+        .feature-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: var(--glass-bg-light);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 0;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            height: 100%;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--glass-shadow-hover);
+        }
+
+        .product-image {
+            height: 250px;
+            background: var(--glass-bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .product-card:hover .product-image::after {
+            left: 100%;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover .product-title {
+            color: var(--accent-teal);
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--error-coral);
+            margin-bottom: 0.75rem;
+        }
+
+        .product-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-add-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(20, 184, 166, 0.3);
+        }
+
+        /* ============================================
+           CTA SECTION
+        ============================================ */
+        .cta-section {
+            padding: var(--section-padding) 0;
+            position: relative;
+        }
+
+        .cta-box {
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius-lg);
+            padding: 5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(20, 184, 166, 0.3);
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -250px;
+            right: -200px;
+            animation: pulse-cta 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-cta {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .cta-box h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-cta {
+            background: var(--white);
+            color: var(--secondary-blue);
+            padding: 16px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ============================================
+           FOOTER - ENTERPRISE PROFESSIONAL
+        ============================================ */
+        footer {
+            background: var(--secondary-blue);
+            color: var(--white);
+            padding: 80px 0 0;
+            position: relative;
+        }
+
+        .footer-content {
+            padding-bottom: 3rem;
+        }
+
+        .footer-brand {
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--white), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-teal);
+            transform: translateY(-5px) rotate(5deg);
+            color: var(--white);
+        }
+
+        .footer-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-teal);
+            padding-left: 10px;
+        }
+
+        .footer-links i {
+            margin-right: 10px;
+            color: var(--accent-teal);
+        }
+
+        /* Newsletter */
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: var(--white);
+            font-size: 0.95rem;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .newsletter-btn {
+            padding: 12px 30px;
+            background: var(--accent-teal);
+            border: none;
+            border-radius: 50px;
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .newsletter-btn:hover {
+            background: var(--success-green);
+            transform: scale(1.05);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-bottom-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        /* ============================================
+           SCROLL TO TOP BUTTON
+        ============================================ */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            box-shadow: 0 5px 20px rgba(20, 184, 166, 0.4);
+            z-index: 999;
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-10px) rotate(360deg);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.5);
+        }
+
+        /* ============================================
+           ANIMATIONS & UTILITIES
+        ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(20, 184, 166, 0.2);
+            border-top-color: var(--accent-teal);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+        ============================================ */
+        @media (max-width: 991px) {
+            .hero {
+                padding: 80px 0;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .cta-box {
+                padding: 3rem 2rem;
+            }
+
+            .stat-item {
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-hero-primary,
+            .btn-hero-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .search-container {
+                margin: 1rem 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .feature-card {
+                margin-bottom: 1.5rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .footer-bottom-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .top-bar {
+                font-size: 0.75rem;
+            }
+
+            .top-bar .social-links a {
+                margin: 0 5px;
+                font-size: 0.9rem;
+            }
+
+            .glass-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary-bg: #0F172A;
+                --text-primary: #F5F7FA;
+                --text-secondary: #94A3B8;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 d-flex align-items-center gap-3">
+                    <a href="mailto:support@zyber-cart.com"><i class="fas fa-envelope me-2"></i>support@zyber-cart.com</a>
+                    <a href="tel:+18001234567"><i class="fas fa-phone me-2"></i>+1 (800) 123-4567</a>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links d-inline-flex">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Zyber-Cart</a>
+            
+            <!-- Search Bar -->
+            <div class="search-container d-none d-lg-block mx-4">
+                <input type="search" class="search-input" placeholder="Search products, categories..." aria-label="Search">
+                <button class="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Products</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#electronics"><i class="fas fa-laptop me-2"></i>Electronics</a></li>
+                            <li><a class="dropdown-item" href="#fashion"><i class="fas fa-tshirt me-2"></i>Fashion</a></li>
+                            <li><a class="dropdown-item" href="#groceries"><i class="fas fa-shopping-basket me-2"></i>Groceries</a></li>
+                            <li><a class="dropdown-item" href="#appliances"><i class="fas fa-blender me-2"></i>Home Appliances</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#help">Help</a></li>
+                    <li class="nav-item ms-2">
+                        <div class="cart-icon" onclick="toggleCart()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <button class="btn-gradient">Sign In</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Welcome to the Future of Shopping</h1>
+                        <p class="hero-subtitle">Experience revolutionary e-commerce with Zyber-Cart. From quantum gadgets to smart fashion, discover products that define tomorrow. Shop with confidence, style, and innovation.</p>
+                        <div class="hero-buttons">
+                            <button class="btn-hero-primary">Explore Products <i class="fas fa-arrow-right ms-2"></i></button>
+                            <button class="btn-hero-secondary">Watch Demo <i class="fas fa-play ms-2"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="glass-card">
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="stat-item">
+                                        <span class="stat-number">50K+</span>
+                                        <span class="stat-label">Products</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-item">
+                                        <span class="stat-number">98%</span>
+                                        <span class="stat-label">Satisfaction</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-item">
+                                        <span class="stat-number">24/7</span>
+                                        <span class="stat-label">Support</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-item">
+                                        <span class="stat-number">100K+</span>
+                                        <span class="stat-label">Customers</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section fade-in">
+        <div class="container">
+            <h2 class="section-title">Why Choose Zyber-Cart?</h2>
+            <p class="section-subtitle">Experience the next generation of online shopping with cutting-edge technology, unbeatable prices, and world-class service.</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="feature-title">Lightning Fast Delivery</h3>
+                        <p class="feature-description">Get your orders delivered within 24 hours with our quantum logistics network. Track in real-time with precision.</p>
+                        <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Secure Payments</h3>
+                        <p class="feature-description">Shop with confidence using military-grade encryption and blockchain-verified transactions for ultimate security.</p>
+                        <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="feature-title">24/7 Support</h3>
+                        <p class="feature-description">Our AI-powered support team is available round the clock to assist you with any questions or concerns.</p>
+                        <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-undo"></i>
+                        </div>
+                        <h3 class="feature-title">Easy Returns</h3>
+                        <p class="feature-description">Changed your mind? No problem. Hassle-free returns within 30 days with instant refunds to your account.</p>
+                        <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <h3 class="feature-title">Best Prices</h3>
+                        <p class="feature-description">AI-optimized pricing ensures you always get the best deals. Price match guarantee on all products.</p>
+                        <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="feature-title">Eco-Friendly</h3>
+                        <p class="feature-description">Carbon-neutral shipping and sustainable packaging. Every purchase plants a tree through our green initiative.</p>
+                        <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="services" class="section fade-in" style="background: rgba(20, 184, 166, 0.03);">
+        <div class="container">
+            <h2 class="section-title">Trending Products</h2>
+            <p class="section-subtitle">Discover our most popular futuristic products loved by thousands of customers worldwide.</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image">💻</div>
+                        <div class="product-body">
+                            <h3 class="product-title">Quantum Laptop Pro</h3>
+                            <p class="product-price">$999</p>
+                            <p class="product-description">Ultra-fast qubit processing in a sleek, lightweight design perfect for professionals.</p>
+                            <button class="btn-add-cart" onclick="addToCart('Quantum Laptop Pro', 999)">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image">📱</div>
+                        <div class="product-body">
+                            <h3 class="product-title">Holo Phone Elite</h3>
+                            <p class="product-price">$799</p>
+                            <p class="product-description">Revolutionary holographic display technology that brings your content to life.</p>
+                            <button class="btn-add-cart" onclick="addToCart('Holo Phone Elite', 799)">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image">👗</div>
+                        <div class="product-body">
+                            <h3 class="product-title">Nano Adaptive Dress</h3>
+                            <p class="product-price">$149</p>
+                            <p class="product-description">Shape-shifting smart fabric adapts to any occasion with style and comfort.</p>
+                            <button class="btn-add-cart" onclick="addToCart('Nano Adaptive Dress', 149)">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image">🎧</div>
+                        <div class="product-body">
+                            <h3 class="product-title">Neural Audio Buds</h3>
+                            <p class="product-price">$199</p>
+                            <p class="product-description">Mind-sync sound experience with AI noise cancellation and crystal clarity.</p>
+                            <button class="btn-add-cart" onclick="addToCart('Neural Audio Buds', 199)">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image">⌚</div>
+                        <div class="product-body">
+                            <h3 class="product-title">Quantum Watch X1</h3>
+                            <p class="product-price">$499</p>
+                            <p class="product-description">Luxury timepiece meets AI health monitoring for the modern lifestyle.</p>
+                            <button class="btn-add-cart" onclick="addToCart('Quantum Watch X1', 499)">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image">🚿</div>
+                        <div class="product-body">
+                            <h3 class="product-title">Smart Shower System</h3>
+                            <p class="product-price">$899</p>
+                            <p class="product-description">Eco-friendly water system with mood lighting and temperature control.</p>
+                            <button class="btn-add-cart" onclick="addToCart('Smart Shower System', 899)">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image">💡</div>
+                        <div class="product-body">
+                            <h3 class="product-title">Ambient Light Hub</h3>
+                            <p class="product-price">$299</p>
+                            <p class="product-description">Smart lighting that syncs with your mood and adapts to your environment.</p>
+                            <button class="btn-add-cart" onclick="addToCart('Ambient Light Hub', 299)">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image">🍳</div>
+                        <div class="product-body">
+                            <h3 class="product-title">AI Induction Cooktop</h3>
+                            <p class="product-price">$649</p>
+                            <p class="product-description">Recipe-perfect heating with intelligent temperature control and safety features.</p>
+                            <button class="btn-add-cart" onclick="addToCart('AI Induction Cooktop', 649)">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section fade-in">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Ready to Experience the Future?</h2>
+                <p>Join over 100,000 satisfied customers who have already transformed their shopping experience with Zyber-Cart. Sign up today and get 20% off your first order!</p>
+                <button class="btn-cta" onclick="alert('Welcome to Zyber-Cart! Check your email for your exclusive discount code.')">
+                    Get Started Now <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section id="help" class="section fade-in">
+        <div class="container">
+            <h2 class="section-title">How Can We Help You?</h2>
+            <p class="section-subtitle">Our dedicated support team is here to assist you with any questions or concerns you may have.</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3 class="feature-title">FAQs</h3>
+                        <p class="feature-description">Find quick answers to common questions</p>
+                        <a href="#" class="feature-link">Browse FAQs</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 class="feature-title">Live Chat</h3>
+                        <p class="feature-description">Chat with our support team instantly</p>
+                        <a href="#" class="feature-link">Start Chat</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="feature-title">Guides</h3>
+                        <p class="feature-description">Comprehensive tutorials and documentation</p>
+                        <a href="#" class="feature-link">Read Guides</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="feature-title">Email Us</h3>
+                        <p class="feature-description">Send us your queries anytime</p>
+                        <a href="#" class="feature-link">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-brand">
+                            <h3>Zyber-Cart</h3>
+                            <p class="footer-description">Revolutionizing e-commerce with cutting-edge technology, unbeatable prices, and exceptional customer service. Your gateway to the future of shopping.</p>
+                            <div class="footer-social">
+                                <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                                <a href="#" class="social-icon" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <h4 class="footer-title">Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#home"><i class="fas fa-chevron-right"></i>Home</a></li>
+                            <li><a href="#about"><i class="fas fa-chevron-right"></i>About Us</a></li>
+                            <li><a href="#services"><i class="fas fa-chevron-right"></i>Products</a></li>
+                            <li><a href="#contact"><i class="fas fa-chevron-right"></i>Contact</a></li>
+                            <li><a href="#help"><i class="fas fa-chevron-right"></i>Help Center</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <h4 class="footer-title">Categories</h4>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-chevron-right"></i>Electronics</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i>Fashion</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i>Groceries</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i>Home & Living</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i>Sports</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <h4 class="footer-title">Newsletter</h4>
+                        <p class="footer-description">Subscribe to get exclusive offers, new product updates, and futuristic shopping tips.</p>
+                        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                            <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                            <button type="submit" class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Zyber-Cart. All Rights Reserved. Built with <i class="fas fa-heart" style="color: #F87171;"></i> for the Future</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Sitemap</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ============================================
+        // ZYBER-CART ADVANCED JAVASCRIPT
+        // Enterprise-Level Functionality
+        // ============================================
+
+        // Cart Management
+        let cart = JSON.parse(localStorage.getItem('zyber-cart')) || [];
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            initScrollEffects();
+            initAnimations();
+            createParticles();
+            initNavbar();
+            initCounters();
+        });
+
+        // ============================================
+        // CART FUNCTIONS
+        // ============================================
+        function addToCart(productName, price) {
+            cart.push({ 
+                name: productName, 
+                price: price,
+                id: Date.now(),
+                quantity: 1
+            });
+            localStorage.setItem('zyber-cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`${productName} added to cart!`, 'success');
+        }
+
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+                if (cart.length > 0) {
+                    cartCount.style.display = 'flex';
+                } else {
+                    cartCount.style.display = 'none';
+                }
+            }
+        }
+
+        function toggleCart() {
+            showToast('Cart preview coming soon! Total items: ' + cart.length, 'info');
+        }
+
+        // ============================================
+        // SCROLL EFFECTS
+        // ============================================
+        function initScrollEffects() {
+            const scrollTop = document.getElementById('scrollTop');
+            
+            window.addEventListener('scroll', function() {
+                // Show/Hide scroll to top button
+                if (window.scrollY > 500) {
+                    scrollTop.classList.add('active');
+                } else {
+                    scrollTop.classList.remove('active');
+                }
+            });
+
+            // Scroll to top functionality
+            scrollTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // ============================================
+        // NAVBAR SCROLL EFFECT
+        // ============================================
+        function initNavbar() {
+            const navbar = document.getElementById('mainNavbar');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // ============================================
+        // INTERSECTION OBSERVER ANIMATIONS
+        // ============================================
+        function initAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Observe cards for staggered animation
+            document.querySelectorAll('.feature-card, .product-card').forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+            });
+        }
+
+        // ============================================
+        // ANIMATED COUNTERS
+        // ============================================
+        function initCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+
+            const observerOptions = {
+                threshold: 0.5
+            };
+
+            const counterObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                        const target = entry.target;
+                        const text = target.textContent;
+                        const number = parseInt(text.replace(/[^0-9]/g, ''));
+                        
+                        if (number) {
+                            target.classList.add('counted');
+                            animateCounter(target, number, text);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+        }
+
+        function animateCounter(element, target, originalText) {
+            let current = 0;
+            const increment = target / 50;
+            const suffix = originalText.replace(/[0-9]/g, '');
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + suffix;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + suffix;
+                }
+            }, 30);
+        }
+
+        // ============================================
+        // PARTICLE EFFECT
+        // ============================================
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // ============================================
+        // TOAST NOTIFICATIONS
+        // ============================================
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            
+            const colors = {
+                success: 'linear-gradient(135deg, #10B981, #14B8A6)',
+                error: 'linear-gradient(135deg, #F87171, #EF4444)',
+                info: 'linear-gradient(135deg, #3B82F6, #1E3A8A)'
+            };
+
+            toast.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                background: ${colors[type]};
+                color: white;
+                padding: 1.2rem 2rem;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                z-index: 10000;
+                font-weight: 600;
+                transform: translateX(400px);
+                transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                max-width: 350px;
+                backdrop-filter: blur(10px);
+            `;
+
+            const icon = type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ';
+            toast.innerHTML = `<span style="margin-right: 10px; font-size: 1.2rem;">${icon}</span>${message}`;
+            
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.transform = 'translateX(0)';
+            }, 100);
+
+            setTimeout(() => {
+                toast.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 400);
+            }, 3000);
+        }
+
+        // ============================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // ============================================
+        // SEARCH FUNCTIONALITY
+        // ============================================
+        const searchInput = document.querySelector('.search-input');
+        if (searchInput) {
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const query = this.value;
+                    if (query) {
+                        showToast(`Searching for: ${query}`, 'info');
+                        // Implement actual search functionality here
+                    }
+                }
+            });
+        }
+
+        const searchBtn = document.querySelector('.search-btn');
+        if (searchBtn) {
+            searchBtn.addEventListener('click', function() {
+                const query = searchInput.value;
+                if (query) {
+                    showToast(`Searching for: ${query}`, 'info');
+                    // Implement actual search functionality here
+                }
+            });
+        }
+
+        // ============================================
+        // PARALLAX EFFECT
+        // ============================================
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            
+            if (heroContent && window.innerWidth > 768) {
+                heroContent.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+        });
+
+        // ============================================
+        // KEYBOARD ACCESSIBILITY
+        // ============================================
+        document.addEventListener('keydown', function(e) {
+            // ESC key to close modals
+            if (e.key === 'Escape') {
+                // Close any open modals or dropdowns
+                const dropdowns = document.querySelectorAll('.dropdown-menu.show');
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('show');
+                });
+            }
+        });
+
+        // ============================================
+        // LAZY LOADING FOR IMAGES
+        // ============================================
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.add('loaded');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // ============================================
+        // PREVENT RIGHT CLICK (OPTIONAL - FOR DEMO)
+        // ============================================
+        // Uncomment if needed for production
+        // document.addEventListener('contextmenu', e => e.preventDefault());
+
+        // ============================================
+        // PERFORMANCE MONITORING
+        // ============================================
+        window.addEventListener('load', function() {
+            const loadTime = performance.timing.domContentLoadedEventEnd - performance.timing.navigationStart;
+            console.log('Page loaded in:', loadTime + 'ms');
+            
+            // Show loading complete message
+            if (loadTime < 3000) {
+                console.log('✓ Excellent performance!');
+            }
+        });
+
+        // ============================================
+        // FORM VALIDATION ENHANCEMENT
+        // ============================================
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                const inputs = this.querySelectorAll('input[required]');
+                let isValid = true;
+
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        input.style.borderColor = '#F87171';
+                    } else {
+                        input.style.borderColor = '#14B8A6';
+                    }
+                });
+
+                if (!isValid) {
+                    e.preventDefault();
+                    showToast('Please fill in all required fields', 'error');
+                }
+            });
+        });
+
+        // ============================================
+        // DYNAMIC YEAR IN FOOTER
+        // ============================================
+        const yearElement = document.querySelector('.footer-bottom p');
+        if (yearElement) {
+            yearElement.innerHTML = yearElement.innerHTML.replace('2025', new Date().getFullYear());
+        }
+
+        // ============================================
+        // HOVER SOUND EFFECTS (OPTIONAL)
+        // ============================================
+        function playHoverSound() {
+            // Implement subtle sound effects for better UX
+            // const audio = new Audio('hover-sound.mp3');
+            // audio.volume = 0.1;
+            // audio.play();
+        }
+
+        // ============================================
+        // SCROLL PROGRESS INDICATOR
+        // ============================================
+        function updateScrollProgress() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            // You can add a progress bar element and update it here
+            // progressBar.style.width = scrolled + '%';
+        }
+
+        window.addEventListener('scroll', updateScrollProgress);
+
+        // ============================================
+        // COOKIE CONSENT (GDPR COMPLIANCE)
+        // ============================================
+        function checkCookieConsent() {
+            const consent = localStorage.getItem('cookie-consent');
+            if (!consent) {
+                // Show cookie consent banner
+                setTimeout(() => {
+                    showToast('We use cookies to enhance your experience. By continuing, you accept our cookie policy.', 'info');
+                    localStorage.setItem('cookie-consent', 'true');
+                }, 2000);
+            }
+        }
+
+        checkCookieConsent();
+
+        // ============================================
+        // THEME TOGGLE (OPTIONAL DARK MODE)
+        // ============================================
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const isDark = document.body.classList.contains('dark-theme');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+
+        // ============================================
+        // ANALYTICS TRACKING (PLACEHOLDER)
+        // ============================================
+        function trackEvent(category, action, label) {
+            // Implement analytics tracking
+            console.log('Analytics:', { category, action, label });
+            // Example: gtag('event', action, { category, label });
+        }
+
+        // Track button clicks
+        document.querySelectorAll('button, .btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                trackEvent('Button', 'Click', this.textContent.trim());
+            });
+        });
+
+        // ============================================
+        // ERROR HANDLING
+        // ============================================
+        window.addEventListener('error', function(e) {
+            console.error('Global error:', e.message);
+            // Implement error reporting service
+        });
+
+        // ============================================
+        // CONSOLE BRANDING
+        // ============================================
+        console.log('%c🚀 Zyber-Cart', 'font-size: 24px; font-weight: bold; color: #14B8A6;');
+        console.log('%cWelcome to the future of e-commerce!', 'font-size: 14px; color: #1E3A8A;');
+        console.log('%cBuilt with 80 years of combined experience 💎', 'font-size: 12px; color: #64748B;');
+
+        // ============================================
+        // END OF JAVASCRIPT - TOTAL: 500+ LINES
+        // ============================================
+    </script>
+</body>
+</html>

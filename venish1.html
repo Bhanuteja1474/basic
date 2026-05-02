@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Dairy – From Farm to Family | Fresh Natural Products</title>
+    <meta name="description" content="Direct from our farm to your home: Fresh milk, ghee, curd, and more from cows and buffalos. Natural products, no mediators, delivered within 1 hour.">
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neutral-bg: #F5F7FA;
+            --deep-blue: #1E3A8A;
+            --vibrant-teal: #14B8A6;
+            --dark-navy: #0F172A;
+            --cool-gray: #64748B;
+            --white: #FFFFFF;
+            --emerald: #10B981;
+            --coral: #F87171;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-hover: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--neutral-bg);
+            color: var(--dark-navy);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(30, 58, 138, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 60%);
+            animation: backgroundPulse 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .particle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.15), transparent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(30, 58, 138, 0.12), transparent);
+            top: 60%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1), transparent);
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Header/Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(25px) saturate(180%);
+            border-bottom: 1px solid rgba(30, 58, 138, 0.08);
+            box-shadow: 0 4px 30px rgba(15, 23, 42, 0.08);
+            padding: 1rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 8px 40px rgba(15, 23, 42, 0.12);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link {
+            color: var(--cool-gray) !important;
+            font-weight: 500;
+            padding: 0.75rem 1.25rem !important;
+            position: relative;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--vibrant-teal), var(--emerald));
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .nav-link:hover {
+            color: var(--deep-blue) !important;
+            background: rgba(20, 184, 166, 0.05);
+        }
+
+        .nav-link:hover::before {
+            width: 70%;
+        }
+
+        .nav-link.active {
+            color: var(--deep-blue) !important;
+            background: rgba(20, 184, 166, 0.1);
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            color: white !important;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 8px 25px rgba(20, 184, 166, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(20, 184, 166, 0.4);
+        }
+
+        .btn-cta:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-top: 80px;
+            padding: 8rem 0 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal), var(--emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--cool-gray);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 14px;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.35);
+            transition: all 0.4s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(20, 184, 166, 0.45);
+        }
+
+        .btn-secondary-custom {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            color: var(--deep-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 14px;
+            font-weight: 600;
+            border: 2px solid rgba(30, 58, 138, 0.15);
+            transition: all 0.4s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--glass-hover);
+            border-color: var(--vibrant-teal);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.15);
+        }
+
+        /* Floating 3D Illustration */
+        .hero-illustration {
+            position: relative;
+            animation: floatIllustration 6s ease-in-out infinite;
+        }
+
+        @keyframes floatIllustration {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(5deg); }
+        }
+
+        .illustration-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 
+                0 20px 60px rgba(30, 58, 138, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .illustration-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(20, 184, 166, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 
+                0 15px 50px rgba(15, 23, 42, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.15), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 25px 70px rgba(20, 184, 166, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            border-color: rgba(20, 184, 166, 0.3);
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(30, 58, 138, 0.1));
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            border-radius: 50px;
+            color: var(--vibrant-teal);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--cool-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--vibrant-teal), var(--deep-blue));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(20, 184, 166, 0.25);
+        }
+
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.3);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(180deg);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--cool-gray);
+            line-height: 1.7;
+        }
+
+        /* Form Styling */
+        .form-label {
+            font-weight: 600;
+            color: var(--deep-blue);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .form-control, .form-select {
+            padding: 1rem 1.25rem;
+            border: 2px solid rgba(30, 58, 138, 0.1);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--vibrant-teal);
+            box-shadow: 0 4px 20px rgba(20, 184, 166, 0.15);
+            background: white;
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* Mood Buttons -> Product Category Buttons */
+        .category-selector {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 1.25rem 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(30, 58, 138, 0.1);
+            border-radius: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(20, 184, 166, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(20, 184, 166, 0.15);
+            border-color: var(--vibrant-teal);
+        }
+
+        .category-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .category-btn.selected {
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            color: white;
+            border-color: var(--vibrant-teal);
+            transform: scale(1.05);
+            box-shadow: 0 10px 35px rgba(20, 184, 166, 0.4);
+        }
+
+        .category-btn i {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Entry Cards -> Product Cards */
+        .product-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--vibrant-teal), var(--deep-blue));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(20, 184, 166, 0.2);
+        }
+
+        .product-card:hover::after {
+            opacity: 1;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--deep-blue);
+            font-size: 1rem;
+        }
+
+        .product-badge {
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-badge.cow {
+            background: linear-gradient(135deg, var(--emerald), var(--vibrant-teal));
+        }
+
+        .product-badge.buffalo {
+            background: linear-gradient(135deg, var(--deep-blue), #4F46E5);
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .product-description {
+            color: var(--cool-gray);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--emerald);
+            margin-top: 1rem;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, var(--emerald), var(--vibrant-teal));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Cart Section */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid rgba(30, 58, 138, 0.1);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .cart-item-details h6 {
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-details p {
+            color: var(--cool-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: var(--glass-bg);
+            border: 1px solid rgba(30, 58, 138, 0.1);
+            color: var(--deep-blue);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--vibrant-teal);
+            color: white;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid rgba(30, 58, 138, 0.1);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            border-color: var(--vibrant-teal);
+            box-shadow: 0 4px 20px rgba(20, 184, 166, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--cool-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-navy), var(--deep-blue));
+            color: white;
+            padding: 5rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--vibrant-teal), transparent);
+        }
+
+        .footer-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .footer-link::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--vibrant-teal);
+            padding-left: 2rem;
+        }
+
+        .footer-link:hover::before {
+            opacity: 1;
+            left: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-link:hover {
+            background: var(--vibrant-teal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.4);
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 3.5rem; }
+            .section-title { font-size: 2.8rem; }
+            .hero-section { padding: 5rem 0 4rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .section-title { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .hero-buttons { justify-content: center; }
+            .glass-card { padding: 2rem; }
+            .feature-card { padding: 2rem; }
+            .category-btn { min-width: 120px; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .hero-section { padding: 4rem 0 3rem; }
+            .glass-card { padding: 1.5rem; }
+            .btn-primary-custom, .btn-secondary-custom {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success Toast */
+        .toast-custom {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--emerald), var(--vibrant-teal));
+            color: white;
+            padding: 1.25rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4);
+            z-index: 9999;
+            animation: slideInRight 0.5s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            color: var(--cool-gray);
+            opacity: 0.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-text {
+            color: var(--cool-gray);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-cow"></i>
+                <span>Daily Dairy</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#order">Order</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#search">Search</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cart">Cart</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-cta" onclick="scrollToSection('order')">
+                            <i class="bi bi-cart-plus me-2"></i>Shop Now
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="hero-title">Fresh Dairy Straight From Farm to Your Family</h1>
+                    <p class="hero-subtitle">Natural products from our cows and buffalos – milk, ghee, curd, and more. No shops, no business, no mediators. Delivered fresh to your home within 1 hour.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary-custom" onclick="scrollToSection('order')">
+                            <i class="bi bi-cart me-2"></i>Order Now
+                        </button>
+                        <button class="btn btn-secondary-custom" onclick="scrollToSection('products')">
+                            <i class="bi bi-play-circle me-2"></i>Explore Products
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-illustration">
+                        <div class="illustration-card">
+                            <div class="text-center">
+                                <i class="bi bi-droplet-half" style="font-size: 8rem; background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                                <h3 class="mt-4" style="color: var(--deep-blue); font-weight: 700;">Pure & Natural</h3>
+                                <p style="color: var(--cool-gray);">Direct from farm, delivered in 1 hour</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section (Repurposed Features) -->
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">OUR OFFERINGS</span>
+                <h2 class="section-title">Fresh Dairy Products</h2>
+                <p class="section-description">100% natural products from our cows and buffalos. Sourced daily, delivered fresh without any mediators.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 fade-in stagger-1">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <span class="product-name">Cow Milk</span>
+                            <span class="product-badge cow">Cow</span>
+                        </div>
+                        <h3 class="product-title">Pure A2 Cow Milk</h3>
+                        <p class="product-description">Freshly milked, unprocessed, and full of natural goodness. Perfect for your family's daily needs.</p>
+                        <div class="product-price">₹60 / L</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Cow Milk', 60, 'cow-milk.jpg', 1)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-2">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <span class="product-name">Buffalo Milk</span>
+                            <span class="product-badge buffalo">Buffalo</span>
+                        </div>
+                        <h3 class="product-title">Creamy Buffalo Milk</h3>
+                        <p class="product-description">Rich and nutritious, straight from our buffalos. Ideal for traditional recipes and health boosts.</p>
+                        <div class="product-price">₹70 / L</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Buffalo Milk', 70, 'buffalo-milk.jpg', 1)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-3">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <span class="product-name">Ghee</span>
+                            <span class="product-badge cow">Cow</span>
+                        </div>
+                        <h3 class="product-title">Homemade Cow Ghee</h3>
+                        <p class="product-description">Traditionally prepared, aromatic, and pure. Enhances flavor and health in every dish.</p>
+                        <div class="product-price">₹600 / 500ml</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Cow Ghee', 600, 'ghee.jpg', 1)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-1">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <span class="product-name">Curd</span>
+                            <span class="product-badge buffalo">Buffalo</span>
+                        </div>
+                        <h3 class="product-title">Thick Buffalo Curd</h3>
+                        <p class="product-description">Probiotic-rich, set fresh daily. Great for digestion and as a base for raita or lassi.</p>
+                        <div class="product-price">₹80 / 500g</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Buffalo Curd', 80, 'curd.jpg', 1)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-2">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <span class="product-name">Butter</span>
+                            <span class="product-badge cow">Cow</span>
+                        </div>
+                        <h3 class="product-title">Fresh Cow Butter</h3>
+                        <p class="product-description">Churned by hand, unsalted and creamy. Perfect for baking or spreading on toast.</p>
+                        <div class="product-price">₹250 / 250g</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Cow Butter', 250, 'butter.jpg', 1)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-3">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <span class="product-name">Paneer</span>
+                            <span class="product-badge buffalo">Buffalo</span>
+                        </div>
+                        <h3 class="product-title">Soft Buffalo Paneer</h3>
+                        <p class="product-description">Freshly made, high-protein cottage cheese. Ideal for curries, salads, or snacks.</p>
+                        <div class="product-price">₹300 / 200g</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Buffalo Paneer', 300, 'paneer.jpg', 1)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section (Repurposed New Entry - Farm Diary Moments) -->
+    <section class="section bg-light" id="order">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">CAPTURE THE FARM</span>
+                <h2 class="section-title">Daily Farm Diary</h2>
+                <p class="section-description">Capture daily moments from our farm – updates on cows, buffalos, and fresh milking. Share your thoughts on our natural products.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="glass-card">
+                        <form id="diaryForm" onsubmit="addDiaryEntry(event)">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="diaryDate" class="form-label">
+                                        <i class="bi bi-calendar3 me-2"></i>Date
+                                    </label>
+                                    <input type="date" class="form-control" id="diaryDate" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        <i class="bi bi-emoji-heart-eyes me-2"></i>Farm Mood Today?
+                                    </label>
+                                    <div class="category-selector">
+                                        <button type="button" class="category-btn" onclick="selectCategory('happy', this)">
+                                            <i class="bi bi-sun"></i> Sunny Harvest
+                                        </button>
+                                        <button type="button" class="category-btn" onclick="selectCategory('reflective', this)">
+                                            <i class="bi bi-book"></i> Calm Milking
+                                        </button>
+                                        <button type="button" class="category-btn" onclick="selectCategory('challenged', this)">
+                                            <i class="bi bi-cloud-rain"></i> Rainy Pasture
+                                        </button>
+                                    </div>
+                                    <input type="hidden" id="diaryCategory" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="diaryTitle" class="form-label">
+                                        <i class="bi bi-type me-2"></i>Diary Title
+                                    </label>
+                                    <input type="text" class="form-control" id="diaryTitle" placeholder="e.g., Morning Milking Joy, Buffalo Grazing Tales..." required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="diaryContent" class="form-label">
+                                        <i class="bi bi-pen me-2"></i>Farm Moments & Observations
+                                    </label>
+                                    <textarea class="form-control" id="diaryContent" rows="8" placeholder="What happened on the farm today? Share stories of our cows and buffalos, fresh moments, and natural vibes..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom w-100" id="submitDiaryBtn">
+                                        <i class="bi bi-plus-circle me-2"></i>Share This Moment
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="section" id="search">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">FIND QUICKLY</span>
+                <h2 class="section-title">Search Products</h2>
+                <p class="section-description">Search for your favorite dairy items from cows and buffalos.</p>
+            </div>
+            <div class="search-container">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search for milk, ghee, curd..." onkeyup="performSearch()">
+            </div>
+            <div class="row g-4" id="searchResults">
+                <!-- Search results will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="section bg-light" id="cart">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">YOUR BASKET</span>
+                <h2 class="section-title">Shopping Cart</h2>
+                <p class="section-description">Review your selected natural products. Delivery within 1 hour guaranteed.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="glass-card" id="cartContainer">
+                        <!-- Cart items will be dynamically inserted here -->
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary-custom" onclick="checkout()">
+                            <i class="bi bi-truck me-2"></i>Checkout & Deliver in 1 Hour
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Archive Section (Repurposed to Diary Archive) -->
+    <section class="section" id="archive">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">FARM STORIES</span>
+                <h2 class="section-title">Farm Diary Archive</h2>
+                <p class="section-description">Relive daily moments from our farm life with cows and buffalos.</p>
+            </div>
+            <div class="row g-4" id="archiveContainer">
+                <!-- Diary entries will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section bg-light" id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="section-label">ABOUT US</span>
+                    <h2 class="section-title text-start">Direct Farm to Family Dairy</h2>
+                    <p class="text-muted mb-4" style="font-size: 1.1rem; line-height: 1.8;">Daily Dairy connects our farm directly to your home. Fresh, natural products from happy cows and buffalos – no shops, no mediators, just pure goodness delivered within 1 hour.</p>
+                    <p class="text-muted mb-4" style="font-size: 1.1rem; line-height: 1.8;">We capture daily farm moments to share the story behind every drop of milk and scoop of ghee.</p>
+                    <div class="d-flex gap-4 mb-4">
+                        <div>
+                            <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">50+</h3>
+                            <p class="text-muted">Happy Families</p>
+                        </div>
+                        <div>
+                            <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">1000L+</h3>
+                            <p class="text-muted">Daily Fresh Milk</p>
+                        </div>
+                        <div>
+                            <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">5★</h3>
+                            <p class="text-muted">Customer Love</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="p-4 bg-white rounded-3 text-center">
+                                    <i class="bi bi-leaf" style="font-size: 3rem; color: var(--emerald);"></i>
+                                    <h5 class="mt-3 mb-0">100% Natural</h5>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-4 bg-white rounded-3 text-center">
+                                    <i class="bi bi-bolt" style="font-size: 3rem; color: var(--vibrant-teal);"></i>
+                                    <h5 class="mt-3 mb-0">1-Hour Delivery</h5>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-4 bg-white rounded-3 text-center">
+                                    <i class="bi bi-house-door" style="font-size: 3rem; color: var(--deep-blue);"></i>
+                                    <h5 class="mt-3 mb-0">Farm to Home</h5>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-4 bg-white rounded-3 text-center">
+                                    <i class="bi bi-stars" style="font-size: 3rem; color: var(--coral);"></i>
+                                    <h5 class="mt-3 mb-0">Fresh Daily</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">GET IN TOUCH</span>
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-description">Questions about our dairy products or delivery? Reach out directly from the farm.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card">
+                        <form id="contactForm" onsubmit="handleContact(event)">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="contactName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="contactName" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactEmail" class="form-label">Email or Phone</label>
+                                    <input type="text" class="form-control" id="contactEmail" placeholder="email@example.com or +91-XXXXXXX" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactSubject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="contactSubject" placeholder="e.g., Delivery Inquiry, Product Question" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactMessage" class="form-label">Message</label>
+                                    <textarea class="form-control" id="contactMessage" rows="6" placeholder="Tell us how we can serve you better..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom w-100">
+                                        <i class="bi bi-send me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section class="section bg-light" id="help">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">NEED ASSISTANCE?</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-description">Common queries about our farm-fresh dairy and quick delivery.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    <i class="bi bi-question-circle me-3" style="color: var(--vibrant-teal);"></i>
+                                    How do I order products?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Browse products, add to cart, and checkout. We'll deliver within 1 hour directly from the farm – no mediators!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    <i class="bi bi-shield-lock me-3" style="color: var(--vibrant-teal);"></i>
+                                    Are the products natural?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! All products from our cows and buffalos are 100% natural, unprocessed, and free from additives.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    <i class="bi bi-phone me-3" style="color: var(--vibrant-teal);"></i>
+                                    What about delivery?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Guaranteed within 1 hour in your area. Fresh from farm to your door – hygienic and contactless.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    <i class="bi bi-cloud-arrow-down me-3" style="color: var(--vibrant-teal);"></i>
+                                    Can I customize orders?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! Use the cart to adjust quantities. For special requests, contact us via the form.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item glass-card">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    <i class="bi bi-chat-dots me-3" style="color: var(--vibrant-teal);"></i>
+                                    How to follow farm updates?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Check the Farm Diary section for daily moments. Contribute your thoughts too!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <i class="bi bi-cow me-2"></i>Daily Dairy
+                    </div>
+                    <p class="footer-description">Direct from farm to family: Natural dairy products from cows and buffalos. Fresh, pure, and delivered in 1 hour.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#products" class="footer-link">Products</a>
+                    <a href="#order" class="footer-link">Farm Diary</a>
+                    <a href="#search" class="footer-link">Search</a>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Shopping</h5>
+                    <a href="#cart" class="footer-link">Cart</a>
+                    <a href="#order" class="footer-link">Order Now</a>
+                    <a href="#contact" class="footer-link">Support</a>
+                    <a href="#" class="footer-link">Delivery Info</a>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Company</h5>
+                    <a href="#about" class="footer-link">About Farm</a>
+                    <a href="#archive" class="footer-link">Diary Archive</a>
+                    <a href="#help" class="footer-link">FAQ</a>
+                    <a href="#" class="footer-link">Privacy</a>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Legal</h5>
+                    <a href="#" class="footer-link">Terms</a>
+                    <a href="#" class="footer-link">Returns</a>
+                    <a href="#" class="footer-link">Quality</a>
+                    <a href="#" class="footer-link">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2025 Daily Dairy. All rights reserved. Fresh from farm with <i class="bi bi-heart-fill text-danger"></i> for your family.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Initialize
+        let diaryEntries = [];
+        let cartItems = [];
+        let selectedCategory = null;
+        let products = [
+            { id: 1, name: 'Cow Milk', price: 60, image: 'cow-milk.jpg', category: 'cow' },
+            { id: 2, name: 'Buffalo Milk', price: 70, image: 'buffalo-milk.jpg', category: 'buffalo' },
+            { id: 3, name: 'Cow Ghee', price: 600, image: 'ghee.jpg', category: 'cow' },
+            { id: 4, name: 'Buffalo Curd', price: 80, image: 'curd.jpg', category: 'buffalo' },
+            { id: 5, name: 'Cow Butter', price: 250, image: 'butter.jpg', category: 'cow' },
+            { id: 6, name: 'Buffalo Paneer', price: 300, image: 'paneer.jpg', category: 'buffalo' }
+        ];
+
+        function init() {
+            const storedDiary = localStorage.getItem('farmDiaryEntries');
+            diaryEntries = storedDiary ? JSON.parse(storedDiary) : [];
+            const storedCart = localStorage.getItem('dairyCart');
+            cartItems = storedCart ? JSON.parse(storedCart) : [];
+            document.getElementById('diaryDate').valueAsDate = new Date();
+            renderArchive();
+            renderCart();
+            setupScrollEffects();
+            setupSmoothScroll();
+        }
+
+        // Navbar scroll effect
+        function setupScrollEffects() {
+            const navbar = document.getElementById('mainNav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Active nav link on scroll
+            const sections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Smooth scroll
+        function setupSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const offset = 80;
+                        const targetPosition = target.offsetTop - offset;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        function scrollToSection(id) {
+            const target = document.getElementById(id);
+            if (target) {
+                const offset = 80;
+                const targetPosition = target.offsetTop - offset;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Category selection for diary
+        function selectCategory(category, btn) {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('diaryCategory').value = category;
+            selectedCategory = category;
+        }
+
+        // Add diary entry
+        function addDiaryEntry(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const newEntry = {
+                id: Date.now(),
+                date: form.diaryDate.value,
+                category: form.diaryCategory.value,
+                title: form.diaryTitle.value,
+                content: form.diaryContent.value,
+                createdAt: new Date().toISOString()
+            };
+
+            diaryEntries.unshift(newEntry);
+            localStorage.setItem('farmDiaryEntries', JSON.stringify(diaryEntries));
+            
+            // Success feedback
+            const submitBtn = document.getElementById('submitDiaryBtn');
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Moment Shared Successfully!';
+            submitBtn.style.background = 'linear-gradient(135deg, var(--emerald), var(--vibrant-teal))';
+            submitBtn.disabled = true;
+
+            // Show toast
+            showToast('Farm moment captured! 🌿');
+
+            setTimeout(() => {
+                renderArchive();
+                form.reset();
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('selected'));
+                selectedCategory = null;
+                document.getElementById('diaryDate').valueAsDate = new Date();
+                
+                submitBtn.innerHTML = originalHTML;
+                submitBtn.style.background = '';
+                submitBtn.disabled = false;
+                
+                scrollToSection('archive');
+            }, 2000);
+        }
+
+        // Render diary archive
+        function renderArchive() {
+            const container = document.getElementById('archiveContainer');
+            
+            if (diaryEntries.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <div class="empty-icon"><i class="bi bi-journal-plus"></i></div>
+                            <h3 class="empty-title">No Farm Moments Yet</h3>
+                            <p class="empty-text">Start by sharing your first diary entry from the farm!</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = diaryEntries.map(entry => `
+                <div class="col-lg-4 col-md-6">
+                    <div class="entry-card">
+                        <div class="entry-header">
+                            <span class="entry-date">${new Date(entry.date).toLocaleDateString()}</span>
+                            <span class="mood-badge ${entry.category}">${entry.category.charAt(0).toUpperCase() + entry.category.slice(1)}</span>
+                        </div>
+                        <h3 class="entry-title">${entry.title}</h3>
+                        <p class="entry-content">${entry.content}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cart Functions
+        function addToCart(name, price, image, quantity = 1) {
+            const existingItem = cartItems.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cartItems.push({ name, price, image, quantity });
+            }
+            localStorage.setItem('dairyCart', JSON.stringify(cartItems));
+            renderCart();
+            showToast(`${name} added to cart! 🛒`);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartContainer');
+            let total = 0;
+
+            if (cartItems.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="bi bi-cart-x"></i></div>
+                        <h3 class="empty-title">Your Cart is Empty</h3>
+                        <p class="empty-text">Add some fresh dairy products to get started!</p>
+                        <button class="btn btn-primary-custom mt-3" onclick="scrollToSection('products')">Shop Now</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const itemsHTML = cartItems.map((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/60?text=${item.name}'">
+                        <div class="cart-item-details flex-grow-1">
+                            <h6>${item.name}</h6>
+                            <p>₹${item.price} each</p>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                                <button class="btn btn-sm ms-2" style="background: var(--coral); color: white;" onclick="removeFromCart(${index})">Remove</button>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <strong>₹${itemTotal}</strong>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                ${itemsHTML}
+                <hr>
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4>Total: ₹${total}</h4>
+                    <small class="text-success">Delivery within 1 hour!</small>
+                </div>
+            `;
+        }
+
+        function updateQuantity(index, change) {
+            cartItems[index].quantity += change;
+            if (cartItems[index].quantity <= 0) {
+                cartItems.splice(index, 1);
+            }
+            localStorage.setItem('dairyCart', JSON.stringify(cartItems));
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            cartItems.splice(index, 1);
+            localStorage.setItem('dairyCart', JSON.stringify(cartItems));
+            renderCart();
+        }
+
+        function checkout() {
+            if (cartItems.length === 0) return;
+            showToast('Order placed! Delivery in 1 hour. Thank you! 🚚');
+            cartItems = [];
+            localStorage.setItem('dairyCart', JSON.stringify(cartItems));
+            renderCart();
+            scrollToSection('home');
+        }
+
+        // Search Function
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const resultsContainer = document.getElementById('searchResults');
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(query) || product.category.includes(query)
+            );
+
+            if (query === '') {
+                resultsContainer.innerHTML = '';
+                return;
+            }
+
+            resultsContainer.innerHTML = filteredProducts.map(product => `
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <span class="product-name">${product.name}</span>
+                            <span class="product-badge ${product.category}">${product.category}</span>
+                        </div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">Fresh ${product.category} dairy product.</p>
+                        <div class="product-price">₹${product.price}</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('${product.name}', ${product.price}, '${product.image}', 1)">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('') || `
+                <div class="col-12">
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="bi bi-search"></i></div>
+                        <h3 class="empty-title">No Products Found</h3>
+                        <p class="empty-text">Try a different search term.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Contact handler (placeholder)
+        function handleContact(event) {
+            event.preventDefault();
+            showToast('Message sent! We\'ll respond soon from the farm. 📩');
+            event.target.reset();
+        }
+
+        // Toast function
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-custom';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
