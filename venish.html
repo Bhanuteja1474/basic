@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Diary – From Farm to Family | Your Digital Journal</title>
+    <meta name="description" content="Transform your daily experiences into meaningful memories. A professional journaling platform with advanced features.">
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neutral-bg: #F5F7FA;
+            --deep-blue: #1E3A8A;
+            --vibrant-teal: #14B8A6;
+            --dark-navy: #0F172A;
+            --cool-gray: #64748B;
+            --white: #FFFFFF;
+            --emerald: #10B981;
+            --coral: #F87171;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-hover: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--neutral-bg);
+            color: var(--dark-navy);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(30, 58, 138, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 60%);
+            animation: backgroundPulse 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .particle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.15), transparent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(30, 58, 138, 0.12), transparent);
+            top: 60%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1), transparent);
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Header/Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(25px) saturate(180%);
+            border-bottom: 1px solid rgba(30, 58, 138, 0.08);
+            box-shadow: 0 4px 30px rgba(15, 23, 42, 0.08);
+            padding: 1rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 8px 40px rgba(15, 23, 42, 0.12);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link {
+            color: var(--cool-gray) !important;
+            font-weight: 500;
+            padding: 0.75rem 1.25rem !important;
+            position: relative;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--vibrant-teal), var(--emerald));
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .nav-link:hover {
+            color: var(--deep-blue) !important;
+            background: rgba(20, 184, 166, 0.05);
+        }
+
+        .nav-link:hover::before {
+            width: 70%;
+        }
+
+        .nav-link.active {
+            color: var(--deep-blue) !important;
+            background: rgba(20, 184, 166, 0.1);
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            color: white !important;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 8px 25px rgba(20, 184, 166, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(20, 184, 166, 0.4);
+        }
+
+        .btn-cta:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-top: 80px;
+            padding: 8rem 0 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal), var(--emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--cool-gray);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 14px;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.35);
+            transition: all 0.4s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(20, 184, 166, 0.45);
+        }
+
+        .btn-secondary-custom {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            color: var(--deep-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 14px;
+            font-weight: 600;
+            border: 2px solid rgba(30, 58, 138, 0.15);
+            transition: all 0.4s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--glass-hover);
+            border-color: var(--vibrant-teal);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.15);
+        }
+
+        /* Floating 3D Illustration */
+        .hero-illustration {
+            position: relative;
+            animation: floatIllustration 6s ease-in-out infinite;
+        }
+
+        @keyframes floatIllustration {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(5deg); }
+        }
+
+        .illustration-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 
+                0 20px 60px rgba(30, 58, 138, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .illustration-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(20, 184, 166, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 
+                0 15px 50px rgba(15, 23, 42, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.15), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 25px 70px rgba(20, 184, 166, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            border-color: rgba(20, 184, 166, 0.3);
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(30, 58, 138, 0.1));
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            border-radius: 50px;
+            color: var(--vibrant-teal);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--cool-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--vibrant-teal), var(--deep-blue));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(20, 184, 166, 0.25);
+        }
+
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.3);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(180deg);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--cool-gray);
+            line-height: 1.7;
+        }
+
+        /* Form Styling */
+        .form-label {
+            font-weight: 600;
+            color: var(--deep-blue);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .form-control, .form-select {
+            padding: 1rem 1.25rem;
+            border: 2px solid rgba(30, 58, 138, 0.1);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--vibrant-teal);
+            box-shadow: 0 4px 20px rgba(20, 184, 166, 0.15);
+            background: white;
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* Mood Buttons */
+        .mood-selector {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .mood-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 1.25rem 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(30, 58, 138, 0.1);
+            border-radius: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mood-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(20, 184, 166, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .mood-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(20, 184, 166, 0.15);
+            border-color: var(--vibrant-teal);
+        }
+
+        .mood-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .mood-btn.selected {
+            background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal));
+            color: white;
+            border-color: var(--vibrant-teal);
+            transform: scale(1.05);
+            box-shadow: 0 10px 35px rgba(20, 184, 166, 0.4);
+        }
+
+        .mood-btn i {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Entry Cards */
+        .entry-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .entry-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--vibrant-teal), var(--deep-blue));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .entry-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(20, 184, 166, 0.2);
+        }
+
+        .entry-card:hover::after {
+            opacity: 1;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(30, 58, 138, 0.1);
+        }
+
+        .entry-date {
+            font-weight: 600;
+            color: var(--deep-blue);
+            font-size: 1rem;
+        }
+
+        .mood-badge {
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .mood-badge.happy {
+            background: linear-gradient(135deg, var(--emerald), var(--vibrant-teal));
+        }
+
+        .mood-badge.reflective {
+            background: linear-gradient(135deg, var(--deep-blue), #4F46E5);
+        }
+
+        .mood-badge.challenged {
+            background: linear-gradient(135deg, var(--coral), #FB923C);
+        }
+
+        .entry-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .entry-content {
+            color: var(--cool-gray);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-navy), var(--deep-blue));
+            color: white;
+            padding: 5rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--vibrant-teal), transparent);
+        }
+
+        .footer-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .footer-link::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--vibrant-teal);
+            padding-left: 2rem;
+        }
+
+        .footer-link:hover::before {
+            opacity: 1;
+            left: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-link:hover {
+            background: var(--vibrant-teal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.4);
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 3.5rem; }
+            .section-title { font-size: 2.8rem; }
+            .hero-section { padding: 5rem 0 4rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .section-title { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .hero-buttons { justify-content: center; }
+            .glass-card { padding: 2rem; }
+            .feature-card { padding: 2rem; }
+            .mood-btn { min-width: 120px; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .hero-section { padding: 4rem 0 3rem; }
+            .glass-card { padding: 1.5rem; }
+            .btn-primary-custom, .btn-secondary-custom {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success Toast */
+        .toast-custom {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--emerald), var(--vibrant-teal));
+            color: white;
+            padding: 1.25rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4);
+            z-index: 9999;
+            animation: slideInRight 0.5s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            color: var(--cool-gray);
+            opacity: 0.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-text {
+            color: var(--cool-gray);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-journal-richtext"></i>
+                <span>Daily Diary</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#entry">New Entry</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#archive">Archive</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#help">Help</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-cta">
+                            <i class="bi bi-plus-circle me-2"></i>Get Started
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="hero-title">Transform Your Daily Experiences Into Meaningful Memories</h1>
+                    <p class="hero-subtitle">From farm to family, capture thoughts, emotions, and growth. Your professional digital companion for mindful journaling and self-reflection.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary-custom" onclick="scrollToSection('entry')">
+                            <i class="bi bi-pencil-square me-2"></i>Start Writing Today
+                        </button>
+                        <button class="btn btn-secondary-custom" onclick="scrollToSection('features')">
+                            <i class="bi bi-play-circle me-2"></i>Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-illustration">
+                        <div class="illustration-card">
+                            <div class="text-center">
+                                <i class="bi bi-journal-bookmark" style="font-size: 8rem; background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                                <h3 class="mt-4" style="color: var(--deep-blue); font-weight: 700;">Your Personal Journey</h3>
+                                <p style="color: var(--cool-gray);">Capture every moment, reflect on every experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">WHY CHOOSE US</span>
+                <h2 class="section-title">Powerful Features for Mindful Journaling</h2>
+                <p class="section-description">Everything you need to create, manage, and reflect on your daily experiences with professional-grade tools.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 fade-in stagger-1">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-emoji-smile"></i>
+                        </div>
+                        <h3 class="feature-title">Mood Tracking</h3>
+                        <p class="feature-description">Track your emotional journey with intuitive mood selection. Visualize patterns and understand yourself better.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-2">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-cloud-check"></i>
+                        </div>
+                        <h3 class="feature-title">Auto-Save</h3>
+                        <p class="feature-description">Never lose your thoughts. Automatic local storage ensures your entries are always safe and accessible.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h3 class="feature-title">Smart Search</h3>
+                        <p class="feature-description">Quickly find past entries with powerful search functionality. Filter by date, mood, or keywords.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-1">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h3 class="feature-title">Beautiful Design</h3>
+                        <p class="feature-description">Enjoy a stunning glassmorphism interface that makes journaling a delightful visual experience.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-2">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h3 class="feature-title">Fully Responsive</h3>
+                        <p class="feature-description">Write on any device. Seamlessly adapts from desktop to tablet to mobile for on-the-go journaling.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in stagger-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-lock"></i>
+                        </div>
+                        <h3 class="feature-title">Private & Secure</h3>
+                        <p class="feature-description">Your thoughts stay yours. All data is stored locally on your device with complete privacy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Entry Section -->
+    <section class="section bg-light" id="entry">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">START JOURNALING</span>
+                <h2 class="section-title">Create Your Entry</h2>
+                <p class="section-description">Share your thoughts, track your mood, and reflect on your daily journey.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="glass-card">
+                        <form id="entryForm" onsubmit="addEntry(event)">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="entryDate" class="form-label">
+                                        <i class="bi bi-calendar3 me-2"></i>Date
+                                    </label>
+                                    <input type="date" class="form-control" id="entryDate" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        <i class="bi bi-emoji-heart-eyes me-2"></i>How are you feeling?
+                                    </label>
+                                    <div class="mood-selector">
+                                        <button type="button" class="mood-btn" onclick="selectMood('happy', this)">
+                                            <i class="bi bi-sun"></i> Happy
+                                        </button>
+                                        <button type="button" class="mood-btn" onclick="selectMood('reflective', this)">
+                                            <i class="bi bi-book"></i> Reflective
+                                        </button>
+                                        <button type="button" class="mood-btn" onclick="selectMood('challenged', this)">
+                                            <i class="bi bi-cloud-rain"></i> Challenged
+                                        </button>
+                                    </div>
+                                    <input type="hidden" id="entryMood" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="entryTitle" class="form-label">
+                                        <i class="bi bi-type me-2"></i>Entry Title
+                                    </label>
+                                    <input type="text" class="form-control" id="entryTitle" placeholder="e.g., Harvest Reflections, Morning Thoughts, Weekend Adventures..." required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="entryContent" class="form-label">
+                                        <i class="bi bi-pen me-2"></i>Your Thoughts & Observations
+                                    </label>
+                                    <textarea class="form-control" id="entryContent" rows="8" placeholder="What nourished your day? What seeds of growth did you plant? Share your experiences, insights, and reflections freely..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom w-100" id="submitBtn">
+                                        <i class="bi bi-plus-circle me-2"></i>Plant This Entry
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Archive Section -->
+    <section class="section" id="archive">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">YOUR JOURNEY</span>
+                <h2 class="section-title">Diary Archive</h2>
+                <p class="section-description">A beautiful collection of your memories, reflections, and personal growth.</p>
+            </div>
+            <div class="row g-4" id="archiveContainer">
+                <!-- Entries will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section bg-light" id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="section-label">ABOUT US</span>
+                    <h2 class="section-title text-start">Your Digital Companion for Meaningful Reflection</h2>
+                    <p class="text-muted mb-4" style="font-size: 1.1rem; line-height: 1.8;">Daily Diary is more than just a journaling app—it's a mindful space designed to help you capture life's moments, understand your emotions, and track your personal growth journey.</p>
+                    <p class="text-muted mb-4" style="font-size: 1.1rem; line-height: 1.8;">Built with modern web technologies and a focus on user experience, we provide a beautiful, intuitive platform that makes daily reflection effortless and enjoyable.</p>
+                    <div class="d-flex gap-4 mb-4">
+                        <div>
+                            <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">10K+</h3>
+                            <p class="text-muted">Active Users</p>
+                        </div>
+                        <div>
+                            <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">500K+</h3>
+                            <p class="text-muted">Entries Created</p>
+                        </div>
+                        <div>
+                            <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--deep-blue), var(--vibrant-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">4.9★</h3>
+                            <p class="text-muted">User Rating</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="p-4 bg-white rounded-3 text-center">
+                                    <i class="bi bi-heart-pulse" style="font-size: 3rem; color: var(--coral);"></i>
+                                    <h5 class="mt-3 mb-0">Mental Wellness</h5>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-4 bg-white rounded-3 text-center">
+                                    <i class="bi bi-graph-up-arrow" style="font-size: 3rem; color: var(--emerald);"></i>
+                                    <h5 class="mt-3 mb-0">Track Growth</h5>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-4 bg-white rounded-3 text-center">
+                                    <i class="bi bi-shield-check" style="font-size: 3rem; color: var(--deep-blue);"></i>
+                                    <h5 class="mt-3 mb-0">100% Private</h5>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-4 bg-white rounded-3 text-center">
+                                    <i class="bi bi-stars" style="font-size: 3rem; color: var(--vibrant-teal);"></i>
+                                    <h5 class="mt-3 mb-0">Premium UX</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">GET IN TOUCH</span>
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-description">Have questions or feedback? We'd love to hear from you.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card">
+                        <form id="contactForm" onsubmit="handleContact(event)">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="contactName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="contactName" placeholder="John Doe" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactEmail" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="contactEmail" placeholder="john@example.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactSubject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="contactSubject" placeholder="How can we help?" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactMessage" class="form-label">Message</label>
+                                    <textarea class="form-control" id="contactMessage" rows="6" placeholder="Tell us more about your inquiry..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom w-100">
+                                        <i class="bi bi-send me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section class="section bg-light" id="help">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">NEED ASSISTANCE?</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-description">Find answers to common questions about Daily Diary.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    <i class="bi bi-question-circle me-3" style="color: var(--vibrant-teal);"></i>
+                                    How do I get started with Daily Diary?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Simply scroll to the "Create Your Entry" section, select your mood, add a title, write your thoughts, and click "Plant This Entry". Your entries are automatically saved locally on your device.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    <i class="bi bi-shield-lock me-3" style="color: var(--vibrant-teal);"></i>
+                                    Is my data secure and private?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely! All your journal entries are stored locally in your browser's storage. We don't send your data to any servers, ensuring complete privacy and security.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    <i class="bi bi-phone me-3" style="color: var(--vibrant-teal);"></i>
+                                    Can I use Daily Diary on my mobile device?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! Daily Diary is fully responsive and works seamlessly on all devices—desktop, tablet, and mobile. Journal anytime, anywhere.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    <i class="bi bi-cloud-arrow-down me-3" style="color: var(--vibrant-teal);"></i>
+                                    Can I export my entries?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Currently, entries are stored in your browser. We're working on export features (PDF, JSON) in future updates. Stay tuned!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item glass-card">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    <i class="bi bi-chat-dots me-3" style="color: var(--vibrant-teal);"></i>
+                                    How can I provide feedback?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We love hearing from our users! Please use the Contact form above to share your feedback, suggestions, or report any issues.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <i class="bi bi-journal-richtext me-2"></i>Daily Diary
+                    </div>
+                    <p class="footer-description">Your trusted companion for mindful journaling and personal growth. Transform daily experiences into meaningful memories.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#features" class="footer-link">Features</a>
+                    <a href="#entry" class="footer-link">New Entry</a>
+                    <a href="#archive" class="footer-link">Archive</a>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Company</h5>
+                    <a href="#about" class="footer-link">About Us</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                    <a href="#help" class="footer-link">Help Center</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Resources</h5>
+                    <a href="#" class="footer-link">Documentation</a>
+                    <a href="#" class="footer-link">API Reference</a>
+                    <a href="#" class="footer-link">Tutorials</a>
+                    <a href="#" class="footer-link">Blog</a>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Legal</h5>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Cookie Policy</a>
+                    <a href="#" class="footer-link">Licenses</a>
+                    <a href="#" class="footer-link">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2025 Daily Diary. All rights reserved. Built with <i class="bi bi-heart-fill text-danger"></i> for mindful journaling.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Initialize
+        let entries = [];
+        let selectedMood = null;
+
+        function init() {
+            const stored = localStorage.getItem('diaryEntries');
+            entries = stored ? JSON.parse(stored) : [];
+            document.getElementById('entryDate').valueAsDate = new Date();
+            renderArchive();
+            setupScrollEffects();
+            setupSmoothScroll();
+        }
+
+        // Navbar scroll effect
+        function setupScrollEffects() {
+            const navbar = document.getElementById('mainNav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Active nav link on scroll
+            const sections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Smooth scroll
+        function setupSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const offset = 80;
+                        const targetPosition = target.offsetTop - offset;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        function scrollToSection(id) {
+            const target = document.getElementById(id);
+            if (target) {
+                const offset = 80;
+                const targetPosition = target.offsetTop - offset;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Mood selection
+        function selectMood(mood, btn) {
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('entryMood').value = mood;
+            selectedMood = mood;
+        }
+
+        // Add entry
+        function addEntry(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const newEntry = {
+                id: Date.now(),
+                date: form.entryDate.value,
+                mood: form.entryMood.value,
+                title: form.entryTitle.value,
+                content: form.entryContent.value,
+                createdAt: new Date().toISOString()
+            };
+
+            entries.unshift(newEntry);
+            localStorage.setItem('diaryEntries', JSON.stringify(entries));
+            
+            // Success feedback
+            const submitBtn = document.getElementById('submitBtn');
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Entry Saved Successfully!';
+            submitBtn.style.background = 'linear-gradient(135deg, var(--emerald), var(--vibrant-teal))';
+            submitBtn.disabled = true;
+
+            // Show toast
+            showToast('Entry saved successfully! 🎉');
+
+            setTimeout(() => {
+                renderArchive();
+                form.reset();
+                document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+                selectedMood = null;
+                document.getElementById('entryDate').valueAsDate = new Date();
+                
+                submitBtn.innerHTML = originalHTML;
+                submitBtn.style.background = '';
+                submitBtn.disabled = false;
+                
+                scrollToSection('archive');
+            }, 2000);
+        }
+
+        // Render archive
+        function renderArchive() {
+            const container = document.getElementById('archiveContainer');
+            
+            if (entries.length === 0) {
+                container.innerHTML
